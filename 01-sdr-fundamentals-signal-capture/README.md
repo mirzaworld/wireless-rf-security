@@ -9,7 +9,7 @@
 | **Frameworks** | MITRE ATT&CK T1600.001 (Weaken Encryption: Reduce Key Space), T1040 (Network Sniffing, closest Enterprise analogue) / NIST SP 800-53 Rev. 5 SC-40 (with enhancements 1 and 2), SC-5, SC-8, SC-12, SC-13, SI-4, SI-7 |
 
 ## Executive summary
-Three labs took the work from modulation theory to live radio. The Python labs showed that a passive observer can identify the modulation family of a simple link from one spectrum view, and that a direct-sequence link sitting about 9 dB below the noise floor can be recovered by a receiver that holds the code. The PlutoSDR lab showed that broadcast FM, an unencrypted paired audio link and ADS-B are all readable by any receiver in range, and that the ADS-B CRC confirms that bits arrived intact but not who sent them. The defensive takeaways are to assume the waveform is public, protect content and message origin above the radio layer, use long and secret spreading codes, and monitor the spectrum in ways that do not depend on a power threshold alone.
+Three studies took the work from modulation theory to live radio. The Python simulations showed that a passive observer can identify the modulation family of a simple link from one spectrum view, and that a direct-sequence link sitting about 9 dB below the noise floor can be recovered by a receiver that holds the code. The PlutoSDR captures showed that broadcast FM, an unencrypted paired audio link and ADS-B are all readable by any receiver in range, and that the ADS-B CRC confirms that bits arrived intact but not who sent them. The defensive takeaways are to assume the waveform is public, protect content and message origin above the radio layer, use long and secret spreading codes, and monitor the spectrum in ways that do not depend on a power threshold alone.
 
 ## Objectives and scope
 - **Digital modulation:** build ASK, FSK and PSK transmitters and receivers in Python, identify the modulation of a received file from its spectrum, and decode a receiver-test file.
@@ -18,16 +18,16 @@ Three labs took the work from modulation theory to live radio. The Python labs s
 
 Scope boundaries: The modulation and spread-spectrum work used supplied sample files and never touched radio hardware. FM and ADS-B reception were receive-only. Transmission happened only in the paired audio link, on an agreed frequency pair. Decoded message content, aircraft identifiers, precise positions and teammate names are not reproduced.
 
-## Lab setup
+## Test setup
 | Study | Hardware | Software | Signal under test |
 |---|---|---|---|
 | Digital modulation | None (supplied sample files) | Python 3, NumPy, Matplotlib, Jupyter | Simulated ASK, FSK and PSK waveforms with a 50 Hz carrier, plus a receiver-test file |
 | Spread spectrum | None (supplied sample files) | Python 3, NumPy, Matplotlib, Jupyter | BPSK carrying a message multiplied by a 10-chip pseudo-random code, over a channel set to -30 dB SNR |
 | FM broadcast | PlutoSDR | GNU Radio Companion 3.10.12.0 | Commercial FM broadcast at 104.9 MHz, sampled at 2.4 MS/s |
-| Paired audio link | PlutoSDR, paired with a second group | GNU Radio Companion | Analog audio link: 910 MHz transmit, 905 MHz receive |
+| Paired audio link | PlutoSDR, paired with a second team | GNU Radio Companion | Analog audio link: 910 MHz transmit, 905 MHz receive |
 | ADS-B | PlutoSDR (IIO network address 192.168.2.1) | GNU Radio Companion with ADS-B blocks | ADS-B at 1090 MHz, 4 MS/s, manual gain 70, detection threshold 150 u |
 
-## Findings by lab
+## Findings by study
 
 ### Digital modulation (ASK, FSK, PSK)
 **What was done.** The Python transmitter maps each text character to 8 bits and each bit to 100 samples of a sine wave. ASK changes the amplitude, FSK changes the tone frequency and PSK changes the phase. The receiver cuts the waveform into bit-length blocks and decides each one: an energy threshold for ASK, a comparison of the two tone strengths for FSK, and a correlation with a reference sine for PSK. Phase-keyed content needed a phase search, and a file with a shifted carrier needed a joint frequency and phase search.
@@ -46,7 +46,7 @@ Scope boundaries: The modulation and spread-spectrum work used supplied sample f
 - *Controls:* encryption above the radio layer (NIST SC-8, SC-13) so that knowing the modulation gives no content; message authentication so that injected or replayed frames fail (SI-7); spectrum monitoring that flags unexpected carriers and tone pairs (SI-4); wireless link protection under SC-40. The modulation itself is not a secret and should not be treated as one.
 
 ### Direct-sequence spread spectrum (DSSS)
-**What was done.** Each message bit is multiplied by a 10-chip pseudo-random code, so the signal flips at the chip rate rather than the bit rate, then sent as BPSK on the 50 Hz carrier. The receiver rebuilds the same code and carrier and takes one correlation per bit. Four tasks and eight questions covered a receiver parameter fault, the signal level against noise, the effect of code length and bit time, and how hard the code is to guess. The jamming-margin question (Q8) used the figures in the updated handout.
+**What was done.** Each message bit is multiplied by a 10-chip pseudo-random code, so the signal flips at the chip rate rather than the bit rate, then sent as BPSK on the 50 Hz carrier. The receiver rebuilds the same code and carrier and takes one correlation per bit. The analysis covered a receiver parameter fault, the signal level against noise, the effect of code length and bit time, and how hard the code is to guess. The jamming-margin estimate used the corrected reference figures.
 
 **What was observed.**
 - *Receiver parameter fault.* One of three receiver settings, the spreading seed, disagreed with the transmitter. Per-bit correlations collapsed to between 0.12 and 0.29 (against up to 0.85 with the right seed), and one bit was decoded wrongly. A single wrong parameter therefore shows up as small correlations and bit errors, not as an obvious crash.
@@ -80,7 +80,7 @@ Scope boundaries: The modulation and spread-spectrum work used supplied sample f
 ### SDR reception (FM broadcast, paired link, ADS-B)
 **FM broadcast.** The WBFM receive chain ran from the PlutoSDR source through a low-pass filter, a rational resampler, the WBFM receiver, an audio sink and a WAV file sink. A 10 kHz filter cutoff gave static and muffled audio, as the write-up predicted. A 100 kHz cutoff gave clear audio. Halving the sample rate required the resampler's decimation to be halved as well. The write-up calls 100 kHz the standard commercial bandwidth; broadcast FM channels are normally spaced 200 kHz apart, so that sentence should be read as a simplification. Defender view: a broadcast station is public by design, but the same receive chain reads any unencrypted narrowband service on the same band.
 
-**Paired audio link.** The author's group transmitted on 910 MHz and received on 905 MHz. Before using the receive frequency, the group checked the spectrum graph for large spikes to confirm the channel was idle. Tuned to the paired channel, they recognised the audio at once. The link was unencrypted and unauthenticated, so any receiver on the channel could hear it. Defender view: an occupancy check before use is basic spectrum monitoring (SI-4), and it helps with channel choice, but it adds no confidentiality. Encryption (SC-8) and an authenticated link would be needed for that.
+**Paired audio link.** The author's team transmitted on 910 MHz and received on 905 MHz. Before using the receive frequency, the team checked the spectrum graph for large spikes to confirm the channel was idle. Tuned to the paired channel, they recognised the audio at once. The link was unencrypted and unauthenticated, so any receiver on the channel could hear it. Defender view: an occupancy check before use is basic spectrum monitoring (SI-4), and it helps with channel choice, but it adds no confidentiality. Encryption (SC-8) and an authenticated link would be needed for that.
 
 ![ADS-B burst magnitude plot](assets/adsb-burst-magnitude.png)
 
@@ -99,7 +99,7 @@ Scope boundaries: The modulation and spread-spectrum work used supplied sample f
 **Defender view for ADS-B.** ADS-B messages carry no signature or other authentication. A transmitter can inject a false identity, position, altitude or speed, and a receiver cannot prove who sent a message from its contents. A CRC catches corrupted bits, not forged ones, so a CRC-valid message is evidence of intact transmission only. The write-up notes that comparing ADS-B with other surveillance sources helps but does not prove the sender. Controls are independent cross-checks such as radar and multilateration (a compensating control, not a NIST catalogue entry), plausibility checks on track continuity (SI-7), and monitoring for implausible tracks (SI-4).
 
 ## Detection and mitigation
-| Observation (lab) | What an outside observer can do | Control | NIST SP 800-53 Rev. 5 |
+| Observation | What an outside observer can do | Control | NIST SP 800-53 Rev. 5 |
 |---|---|---|---|
 | Modulation family visible in one FFT (1a) | Classify the waveform without a key | Assume the waveform is public; protect content above the radio | SC-8, SC-13 |
 | Message recovered once parameters are estimated (1a) | Read an unencrypted payload | Encryption and message authentication | SC-8, SC-13, SI-7 |
@@ -110,11 +110,11 @@ Scope boundaries: The modulation and spread-spectrum work used supplied sample f
 | CRC-valid ADS-B with no sender proof (ADS-B) | Inject or accept forged tracks | Independent cross-checks; plausibility checks | SI-4, SI-7 |
 
 ## Framework mapping
-| Framework | Identifier | Where it shows in the labs |
+| Framework | Identifier | Where it shows in the tests |
 |---|---|---|
 | MITRE ATT&CK | T1600.001 Weaken Encryption: Reduce Key Space | DSSS: short spreading code searched exhaustively |
 | MITRE ATT&CK | T1040 Network Sniffing (closest analogue; no RF-specific technique is cited) | Modulation and SDR reception: passive reception of unencrypted content |
-| NIST SP 800-53 Rev. 5 | SC-40 Wireless Link Protection; SC-40(1) Electromagnetic Interference; SC-40(2) Reduce Detection Potential | Lab 1b spreading and jamming margin; Lab 1a modulation visibility |
+| NIST SP 800-53 Rev. 5 | SC-40 Wireless Link Protection; SC-40(1) Electromagnetic Interference; SC-40(2) Reduce Detection Potential | Study 1b spreading and jamming margin; Study 1a modulation visibility |
 | NIST SP 800-53 Rev. 5 | SC-5 Denial of Service Protection | DSSS jamming margin |
 | NIST SP 800-53 Rev. 5 | SC-8, SC-12, SC-13 | Payload confidentiality; spreading code as key material |
 | NIST SP 800-53 Rev. 5 | SI-4 System Monitoring; SI-7 Software, Firmware and Information Integrity | Spectrum occupancy checks; ADS-B integrity and plausibility |
@@ -128,16 +128,16 @@ Scope boundaries: The modulation and spread-spectrum work used supplied sample f
 - Broadcast FM and unencrypted paired audio are readable by any tuned receiver. An occupancy check before use is cheap monitoring, but it does not add confidentiality.
 
 ## Skills demonstrated
-ASK, FSK and PSK modulation analysis, DSSS processing gain and jamming-margin analysis, FFT and power-spectral-density analysis, NumPy signal processing, PlutoSDR and GNU Radio Companion configuration, FM receive chain design (filter cutoff and resampling), ADS-B capture and CRC-based validation, RF threat modelling, MITRE ATT&CK and NIST SP 800-53 mapping, technical lab reporting.
+ASK, FSK and PSK modulation analysis, DSSS processing gain and jamming-margin analysis, FFT and power-spectral-density analysis, NumPy signal processing, PlutoSDR and GNU Radio Companion configuration, FM receive chain design (filter cutoff and resampling), ADS-B capture and CRC-based validation, RF threat modelling, MITRE ATT&CK and NIST SP 800-53 mapping, technical reporting.
 
 ## Artifacts
-- `README.md`: this lab report.
+- `README.md`: this report.
 - `assets/modulation-receiver-test-fft.png`: Receiver-test FFT, with the sample file name cropped from the title.
 - `assets/dsss-baseline-below-noise.png`: DSSS baseline run plot, baseline run.
 - `assets/dsss-double-code-length.png`: DSSS doubled-code run plot after doubling the code length.
 - `assets/adsb-burst-magnitude.png`: ADS-B reception magnitude plot, cropped to the plot window.
 - `assets/adsb-receive-flowgraph.png`: ADS-B reception receive chain, cropped to the canvas and downscaled to 1600 px wide.
-- `configs/fm-receive.grc`: FM broadcast receive flowgraph (receive-only). This is an earlier save of the file (94.5 MHz, 2 MS/s) than the one shown in the Task 1 figure in the write-up (104.9 MHz, 2.4 MS/s).
+- `configs/fm-receive.grc`: FM broadcast receive flowgraph (receive-only). This is an earlier save of the file (94.5 MHz, 2 MS/s) than the one shown in the FM receive figure in the write-up (104.9 MHz, 2.4 MS/s).
 - `configs/adsb-receive.grc`: ADS-B reception ADS-B receive flowgraph (1090 MHz, 4 MS/s, receive-only).
 
 Withheld: raw sample files and IQ captures (`.dat`); the analysis notebooks, which contain third-party scaffold code and a code-search solver; the decoded messages, spreading seeds and per-file parameter tables; any transmit-side flowgraph (the paired-link transmission is described in the write-up only); the FM and paired-link spectrum screenshots, which were not needed for the three figures chosen; ADS-B aircraft identifiers, positions and the tracker screenshot.

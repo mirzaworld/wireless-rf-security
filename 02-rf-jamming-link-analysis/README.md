@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | **Domain** | Wireless security: RF jamming, link availability, SDR measurement |
-| **Environment** | One SDR per group with separate transmit and receive antennas, driven from GNU Radio; each group's assigned channel within 902-928 MHz; cross-group test with a second group's SDR at close range |
+| **Environment** | One SDR per team with separate transmit and receive antennas, driven from GNU Radio; each team's authorised channel within 902-928 MHz; cross-team test with a second team's SDR at close range |
 | **Tools** | GNU Radio Companion, PlutoSDR, QT GUI spectrum display, audio monitoring |
 | **Frameworks** | MITRE ATT&CK for ICS T0814 (Denial of Service); NIST SP 800-53 Rev. 5 SC-5, SC-5(2), SC-40, SC-40(1), SI-4, CP-10 |
 
@@ -16,31 +16,31 @@ This study measured how much jamming it took to degrade, and then silence, an FM
 - Establish a reference for the link before any jamming.
 - Explain the offset points at which the link recovered.
 - Compare the spectrum display with the measured numbers, and test a prediction of which jammer type needs the least power.
-- Test whether a jammer on a separate radio, from another group, can affect the link.
+- Test whether a jammer on a separate radio, from another team, can affect the link.
 
-Scope: the group's own radios in the lab's assigned 902-928 MHz band. The effect was assessed by listening to the recovered audio and by viewing the receive spectrum. The lab report records no numeric SNR, bit-error, frame-loss or throughput values, so the results below are audio-quality thresholds.
+Scope: the team's own radios in the authorised 902-928 MHz band. The effect was assessed by listening to the recovered audio and by viewing the receive spectrum. The report records no numeric SNR, bit-error, frame-loss or throughput values, so the results below are audio-quality thresholds.
 
 ## The link under test
-Audio was frequency-modulated onto a carrier, transmitted, received on a second antenna of the same SDR, demodulated and played back. In the controlled tests the jamming signal was injected into the same transmit path as the link, so the jammer and the link followed an identical path to the receiver. This makes the J/S ratio at the receiver a controlled quantity. In the cross-group test the jammer came from a second group's SDR.
+Audio was frequency-modulated onto a carrier, transmitted, received on a second antenna of the same SDR, demodulated and played back. In the controlled tests the jamming signal was injected into the same transmit path as the link, so the jammer and the link followed an identical path to the receiver. This makes the J/S ratio at the receiver a controlled quantity. In the cross-team test the jammer came from a second team's SDR.
 
 ## Method (high level)
 1. **Reference.** Lower the transmit power until the test tone was first audible at the receiver. The setting is [withheld]. Record the receive spectrum (Figure 1).
 2. **Threshold.** With one jammer type enabled, raise its level from the bottom while listening. Record the level at which the audio first began to suffer and the level at which it fell silent. Convert both to J/S at the receiver.
 3. **Offset.** Hold the continuous-tone jammer at its silencing level and move the tone away from the carrier in both directions. Record the offsets at which the audio returned. Offset values are [withheld].
 4. **Comparison.** Repeat step 2 for the barrage and partial-band jammer types. Compare the thresholds, and compare the spectrum display against the numbers.
-5. **Controls and cross-group test.** Run the link alone (jammer off) and the jammer alone (link off) as control checks. Then run the jammer from a second group's radio with the two devices directly next to each other, and again at greater separation.
+5. **Controls and cross-team test.** Run the link alone (jammer off) and the jammer alone (link off) as control checks. Then run the jammer from a second team's radio with the two devices directly next to each other, and again at greater separation.
 
 ## Findings
 
 ### Reference
-The test tone became audible at a transmit power setting of [withheld]. With the jammer off, the receive spectrum shows a single carrier above a noise floor. The lab report records no numeric SNR for this reference, so the baseline is qualitative only.
+The test tone became audible at a transmit power setting of [withheld]. With the jammer off, the receive spectrum shows a single carrier above a noise floor. The report records no numeric SNR for this reference, so the baseline is qualitative only.
 
 ![Receive spectrum at the reference setting, jammer off](assets/baseline-receiver-spectrum.png)
 
 *Figure 1. Receive spectrum at the reference setting, jammer off. Transmit and jammer controls and window chrome are cropped out. Frequency and level axes are as displayed by the receiver.*
 
 ### Jammer thresholds
-J/S values are the lab's conversions of the jammer-level settings measured at the receiver. The settings themselves are [withheld].
+J/S values are the test's conversions of the jammer-level settings measured at the receiver. The settings themselves are [withheld].
 
 | Jammer type | Waveform (high level) | Audio starts to suffer (J/S) | Full collapse (J/S) |
 |---|---|---|---|
@@ -62,29 +62,29 @@ With the continuous-tone jammer at its silencing level, the audio returned at tw
 The prediction that the continuous-tone jammer would need the least power matched the measurements. The spectrum display reads power per frequency, not total power. A continuous tone appears as one tall peak, while barrage is much lower and much wider. Two jammers with the same total power can therefore look very different, and peak height is not a direct comparison between jammer types.
 
 ### Processing gain
-The lab used no spreading, so the processing gain is effectively 0 dB. Under that model, a jammer must match the link's power at the receiver to break it. The onset for type 1 at -4.5 dB was below that point. The lab report attributes this to the jammer needing less power than the transmitter to begin jamming.
+The test used no spreading, so the processing gain is effectively 0 dB. Under that model, a jammer must match the link's power at the receiver to break it. The onset for type 1 at -4.5 dB was below that point. The report attributes this to the jammer needing less power than the transmitter to begin jamming.
 
 ### Jammer knowledge
 To jam the link, a jammer needs only the frequency and enough power. It does not need the modulation scheme or the data. A jammer that wanted a message the receiver would accept would also need the modulation, the timing and the encoding.
 
-### Cross-group test
+### Cross-team test
 Before the test, the two groups agreed a frequency within 902-928 MHz. The jammer on one SDR affected the link on the other only when the two devices sat directly next to each other. At greater separation, the jammer's signal was too weak to corrupt the link fully. The report records no distances or levels for this test. Its two control screenshots are withheld because they show transmit-side configuration.
 
 ## Detection and mitigation
-Items marked **Observed** come from the lab report. Items marked **Guidance** are standard defensive measures that the lab did not test. They are included because the observations above bear on them.
+Items marked **Observed** come from the report. Items marked **Guidance** are standard defensive measures that the test did not test. They are included because the observations above bear on them.
 
-1. **Received-power and noise-floor alarms** (Observed, then Guidance). The audio degraded gradually, with static rising, before it went silent. A noise-floor alarm set from the reference measurement has a window to fire before total loss. This needs a numeric baseline, which this lab did not record.
+1. **Received-power and noise-floor alarms** (Observed, then Guidance). The audio degraded gradually, with static rising, before it went silent. A noise-floor alarm set from the reference measurement has a window to fire before total loss. This needs a numeric baseline, which this test did not record.
 2. **Spectrum monitoring** (Observed, then Guidance). A tone shows as one tall peak, and barrage shows as a lower, wider raised floor. Monitor per-frequency peaks and total in-band power across the channel, because peak height alone can understate a wideband jammer.
 3. **Link-loss alerting** (Guidance). At full collapse the audio went silent. A loss-of-carrier or no-audio timer that raises an alert gives a last-line indicator when the earlier alarms are missed.
 4. **Spread spectrum and frequency hopping** (Guidance). With no spreading, the link had effectively 0 dB processing gain. Direct-sequence spreading adds processing gain. Frequency hopping forces a jammer to cover or follow a hop set. Neither was tested here.
 5. **Frequency agility and redundancy** (Observed, then Guidance). The link recovered once the tone sat outside the receiver's bandwidth, so a narrow jammer was effective only when it was on frequency. A fallback channel or a second link path lets a system move off a jammed channel. Not tested.
-6. **Physical proximity** (Observed, then Guidance). In the cross-group test the jammer had to be essentially adjacent to affect the link. Monitoring at the perimeter of the operating area limits exposure to nearby sources. This does not remove the threat from a closer or higher-power source.
+6. **Physical proximity** (Observed, then Guidance). In the cross-team test the jammer had to be essentially adjacent to affect the link. Monitoring at the perimeter of the operating area limits exposure to nearby sources. This does not remove the threat from a closer or higher-power source.
 7. **Do not rely on receiver capture** (Guidance). The FM capture behaviour in the offset test helped the link at one offset. It is a receiver property to test, not a control to assume.
 
 ## Framework mapping
-The lab report cites no framework IDs. The mappings below are added by this write-up.
+The report cites no framework IDs. The mappings below are added by this write-up.
 
-| Framework | ID | Where it applies in this lab |
+| Framework | ID | Where it applies in this test |
 |---|---|---|
 | MITRE ATT&CK for ICS | T0814 Denial of Service | Jamming denied the audio path to the receiver |
 | NIST SP 800-53 Rev. 5 | SC-5 Denial-of-service Protection | The J/S thresholds define the availability threat being tested |
@@ -106,14 +106,14 @@ The lab report cites no framework IDs. The mappings below are added by this writ
 SDR link measurement, RF jamming analysis (defensive), J/S analysis, spectrum interpretation, processing-gain reasoning, jamming threat modelling, availability and wireless-link control mapping, MITRE ATT&CK for ICS mapping, NIST SP 800-53 mapping, technical reporting.
 
 ## Ethics and scope
-All transmissions were made on the group's own radios in the lab's assigned 902-928 MHz band. The cross-group test was run after agreeing a frequency with the other group and at close range. The report describes no transmission outside that band. Jamming outside authorised spectrum is prohibited in most jurisdictions.
+All transmissions were made on the team's own radios in the authorised 902-928 MHz band. The cross-team test was run after agreeing a frequency with the other team and at close range. The report describes no transmission outside that band. Jamming outside authorised spectrum is prohibited in most jurisdictions.
 
-Transmit settings, jammer levels, tone offsets, flowgraphs and the lab's test audio are withheld. This write-up describes what was measured and why it matters for detection and mitigation. It does not describe how to reproduce the jamming.
+Transmit settings, jammer levels, tone offsets, flowgraphs and the test's test audio are withheld. This write-up describes what was measured and why it matters for detection and mitigation. It does not describe how to reproduce the jamming.
 
 ## Use
 Shared for professional evaluation. All rights reserved; see [LICENSE](../LICENSE).
 ## Artifacts
-- `README.md`: this lab write-up, adapted from the lab report.
+- `README.md`: this test write-up, adapted from the report.
 - `assets/baseline-receiver-spectrum.png`: receive spectrum at the reference setting, cropped to remove transmit and jammer controls.
 
-Not included: the flowgraph (it is a combined transmit and jammer configuration), the lab's test audio file, and the two flowgraph screenshots from the report. Each is withheld because it describes transmit-side or jammer configuration.
+Not included: the flowgraph (it is a combined transmit and jammer configuration), the test's test audio file, and the two flowgraph screenshots from the report. Each is withheld because it describes transmit-side or jammer configuration.

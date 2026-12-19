@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | **Domain** | Wireless and RF security: software-defined radio, signal analysis, 802.11 protocol analysis |
-| **Environment** | macOS lab workstation; remote challenge station; recordings and an offline capture supplied for the challenge |
+| **Environment** | macOS workstation; remote challenge station; recordings and an offline capture supplied for the challenge |
 | **Tools** | GNU Radio Companion, Inspectrum, Python (NumPy, Matplotlib), Wireshark, Aircrack-ng |
 | **Frameworks** | MITRE ATT&CK T1040, T1600.001, T0814 (closest fit) / NIST SP 800-53 Rev. 5 SC-5, SC-8, SC-13, SC-40, IA-3, IA-5, SI-4, SI-10 |
 
@@ -12,7 +12,7 @@
 Choose the right analysis method for each signal or protocol, obtain the flag for each challenge, and document the reasoning well enough that a defender could reproduce the observation and act on it. The five challenges are grouped here by evidence type: two transmit-to-station challenges, two recorded-signal challenges and one offline 802.11 capture.
 
 ## Scope and evidence
-- All work ran on a macOS lab workstation against a remote challenge station and against recordings and a capture supplied for the challenge. No operational system was accessed.
+- All work ran on a macOS workstation against a remote challenge station and against recordings and a capture supplied for the challenge. No operational system was accessed.
 - Three screenshots are included, each cropped to its analysis window so that menu bars, file paths, account names and unrelated windows are removed. The others are withheld because they show a flag, a key or a decoded value.
 - The source report notes that its screenshots evidence the analysis but are not independent proof that every submission was accepted. It also discloses that AI assistance was used to explain the challenges, troubleshoot configurations, write simple analysis scripts and organise the report.
 - Solver scripts, command lines, station addresses, recovered keys, decoded payloads and final answers are not reproduced. Each final answer is shown as [withheld].

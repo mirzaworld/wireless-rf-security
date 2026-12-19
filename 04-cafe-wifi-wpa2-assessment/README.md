@@ -1,10 +1,10 @@
 # Cafe Wi-Fi WPA2-PSK Wireless Security Assessment
-> A defender's assessment of a two-network lab cafe. A legacy WEP printer network exposed a handover document that listed Wi-Fi passphrases, the customer WPA2-Personal passphrase was recovered offline from a captured handshake, and a burst of forged deauthentication frames was separated from a genuine client departure. The priority fixes are to retire WEP, rotate every exposed secret, and move to WPA3-Personal with Protected Management Frames (PMF) required.
+> A defender's assessment of a simulated two-network cafe. A legacy WEP printer network exposed a handover document that listed Wi-Fi passphrases, the customer WPA2-Personal passphrase was recovered offline from a captured handshake, and a burst of forged deauthentication frames was separated from a genuine client departure. The priority fixes are to retire WEP, rotate every exposed secret, and move to WPA3-Personal with Protected Management Frames (PMF) required.
 
 | | |
 |---|---|
 | **Domain** | Wireless security: WEP and WPA2-Personal, 4-way handshake, management-frame integrity |
-| **Environment** | Offline analysis of two lab captures (printer network on channel 1, customer network). No live network access. |
+| **Environment** | Offline analysis of two captures (printer network on channel 1, customer network). No live network access. |
 | **Tools** | Wireshark (display filters, protocol statistics, decryption), aircrack-ng |
 | **Frameworks** | MITRE ATT&CK T1040, T1110.002, T1499 / NIST SP 800-53 Rev. 5 IA-5, IA-5(1), SC-13, SC-8, AC-18, AC-18(1), SI-4 |
 
@@ -24,7 +24,7 @@ The paper's client test table supports the claim that every device it tested was
 
 The mitigation is patched clients and access points, with the paper's countermeasure of installing each key only once. PMF (802.11w) and WPA3 are the wider controls recommended in this report. They address the forged deauthentication and passive cross-client decryption found here, not KRACK itself. This assessment did not test for key reinstallation.
 
-## Lab setup and configuration observed
+## Test setup and configuration observed
 | Network | Security mode | Management frame protection | Notes |
 |---|---|---|---|
 | Printer network, SSID `[printer SSID]`, channel 1 | WEP | Not available with WEP | The printer runs its own access point. One host sent a print job to it over TCP port 9100. |
@@ -110,7 +110,7 @@ The forged-frame call is an inference from two observations in one capture. No s
 *Figure 6. Frame 2139, the one genuine client departure, with reason code 3 for comparison with the forged reason-code 7 frames. Addresses and network names are blacked out.*
 
 ## Detection and monitoring
-**Observed in the lab.** The burst is visible to a passive monitor without decryption. Deauthentication frames are unprotected management frames, so the transmitter's signal and sequence fields are readable in the clear. The F5 comparison needs only those two fields per access point, which a WIDS can compute continuously.
+**Observed in the test.** The burst is visible to a passive monitor without decryption. Deauthentication frames are unprotected management frames, so the transmitter's signal and sequence fields are readable in the clear. The F5 comparison needs only those two fields per access point, which a WIDS can compute continuously.
 
 **Recommended monitoring**, as a defender would deploy it:
 - **Deauthentication and disassociation flood alerts.** Count management-frame resets per BSSID per interval. A threshold set below 22 frames in under a second would have flagged the F5 burst.
@@ -163,6 +163,6 @@ The forged-frame call is an inference from two observations in one capture. No s
 WEP key recovery analysis, WPA2-Personal handshake analysis, offline passphrase testing, Wireshark display filters and decryption, 802.11 management-frame analysis, deauthentication spoofing detection, RSSI and sequence-number triage, WPA3-SAE and PMF design, KRACK background, MITRE ATT&CK mapping, NIST SP 800-53 mapping, technical reporting with redaction.
 
 ## Artifacts
-- `README.md`: this lab report.
-- `assets/`: six figures, cropped from the lab report's Wireshark screenshots and downscaled to 1600 px wide or less. Address columns, detail lines and hex panes that carry addresses and network names are blacked out. Window titles and file names are cropped out.
-- Withheld: the WEP key, the passphrase and the handover document's contents, the order reference, the handshake-verification output, decrypted customer traffic, the screenshots that show those values, and the lab captures.
+- `README.md`: this report.
+- `assets/`: six figures, cropped from the report's Wireshark screenshots and downscaled to 1600 px wide or less. Address columns, detail lines and hex panes that carry addresses and network names are blacked out. Window titles and file names are cropped out.
+- Withheld: the WEP key, the passphrase and the handover document's contents, the order reference, the handshake-verification output, decrypted customer traffic, the screenshots that show those values, and the test captures.
