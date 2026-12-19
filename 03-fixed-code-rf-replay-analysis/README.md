@@ -4,18 +4,18 @@
 | | |
 |---|---|
 | **Domain** | Wireless security: RF signal analysis, record-and-replay exposure of 433 MHz remotes |
-| **Environment** | Supervised lab bench: one PlutoSDR, one doorbell remote and receiver per three-person group; transmissions at close range under TA supervision |
+| **Environment** | Supervised lab bench: one PlutoSDR, one doorbell remote and receiver per three-person group; transmissions at close range under supervision |
 | **Tools** | GNU Radio Companion (PlutoSDR Source and Sink, File Source and Sink, QT GUI Frequency Sink), Inspectrum, offline analysis of the recorded IQ files |
 | **Frameworks** | NIST SP 800-53 Rev. 5: SC-5, SC-8, SC-12, SC-13, SC-40, SI-4, AU-6. No MITRE ATT&CK technique ID is cited in the source report, so none is added |
 
 ## Executive summary
-A software-defined radio captured one doorbell remote and decoded it to a 24-bit fixed code. The code was identical across two separate presses and across all eight complete frames examined. Replaying the recording, and separately a frame rebuilt from the decoded structure, rang the receiver without the remote, and the TA witnessed both. A second transmission in the same lab carried a short message in unencrypted on-off keying and was recovered from the raw samples. The root weakness is the fixed code with no freshness or authentication, so the controls to deploy are rolling codes or authenticated, time-bounded messages, with spectrum monitoring for replay and jamming.
+A software-defined radio captured one doorbell remote and decoded it to a 24-bit fixed code. The code was identical across two separate presses and across all eight complete frames examined. Replaying the recording, and separately a frame rebuilt from the decoded structure, rang the receiver without the remote, and a supervisor witnessed both. A second transmission in the same lab carried a short message in unencrypted on-off keying and was recovered from the raw samples. The root weakness is the fixed code with no freshness or authentication, so the controls to deploy are rolling codes or authenticated, time-bounded messages, with spectrum monitoring for replay and jamming.
 
 ## Objectives & scope
 - Identify the remote's operating frequency, modulation and frame structure from an over-the-air capture.
 - Confirm the decoded code across repeated frames and separate presses.
 - Test, under supervision, whether a recording and then a rebuilt frame can trigger the receiver without the remote.
-- Characterise a second, TA-side transmission for the same class of weakness.
+- Characterise a second, reference transmission for the same class of weakness.
 - Assess two replay countermeasures and their residual limits.
 
 Scope was one remote and one receiver per group, with transmissions only at the group's own bell and frequency. The agreed transmit rules (short bounded bursts, own device only, high starting attenuation) define the intended scope. Where the recorded procedure departed from them, this is noted under Limitations and Lessons learned.
@@ -27,9 +27,9 @@ No command lines are used or reproduced. The work used GUI tools and offline che
 2. **Capture.** Recorded the receiver output at 2 Msps to a complex float32 file: 6,000,000 samples (3.0 s, 48 MB). The raw capture was kept unmodified for the later part of the lab.
 3. **Inspection.** Used Inspectrum's amplitude and threshold views, with the symbol cursor set to 128 units and aligned to one frame.
 4. **Decoding.** Converted pulse durations to bits and compared eight complete frames across three RF-activity trains and two separate presses.
-5. **Record-and-replay.** Played the recording back through a PlutoSDR Sink under TA supervision at close range.
+5. **Record-and-replay.** Played the recording back through a PlutoSDR Sink under supervision at close range.
 6. **Rebuilt frame.** Generated a frame from the decoded structure and transmitted it under the same supervision.
-7. **Second transmission.** Measured the symbol timing of the TA-side transmission, located its repeated frames, checked twelve frames bit for bit, and decoded the payload.
+7. **Second transmission.** Measured the symbol timing of the reference transmission, located its repeated frames, checked twelve frames bit for bit, and decoded the payload.
 8. **Countermeasure review.** Compared rolling codes and authenticated timestamps against the attacker capabilities that remain.
 
 ## Findings / Results
@@ -45,7 +45,7 @@ No command lines are used or reproduced. The work used GUI tools and offline che
 | Capture | 2 Msps, complex float32, 6,000,000 samples; three separated RF-activity trains per capture |
 | Payload | 24-bit fixed code: a 20-bit address and a 4-bit command field. [withheld] |
 
-| TA-side transmission | Observed |
+| reference transmission | Observed |
 |---|---|
 | Modulation | On-off keying, about 1 ms per symbol (1,000 baud) |
 | Frame | 224 symbols: 32-symbol alternating preamble, 128 payload bits (16 ASCII bytes), 32-symbol alternating trailer, 32-symbol silence |
@@ -54,9 +54,9 @@ No command lines are used or reproduced. The work used GUI tools and offline che
 
 ### Key results
 1. **Fixed code.** Two separate presses decoded to the same 24-bit value, and all eight complete frames agreed. No changing counter was observed, so a captured frame remains valid.
-2. **Record-and-replay worked.** Transmitting the captured waveform with no remote in use rang the bell at close range; the TA witnessed it. The transmit setting and the distance were not measured and are not reproduced.
-3. **Rebuilt frame worked.** A frame rebuilt from the decoded structure, including the full sync interval, rang the bell from several metres (TA witnessed). A shortened reconstruction without the complete sync structure did not.
-4. **Clear-text message.** The TA-side transmission was readable from the raw capture with no key. The payload is withheld.
+2. **Record-and-replay worked.** Transmitting the captured waveform with no remote in use rang the bell at close range; a supervisor witnessed it. The transmit setting and the distance were not measured and are not reproduced.
+3. **Rebuilt frame worked.** A frame rebuilt from the decoded structure, including the full sync interval, rang the bell from several metres (witnessed). A shortened reconstruction without the complete sync structure did not.
+4. **Clear-text message.** The reference transmission was readable from the raw capture with no key. The payload is withheld.
 
 ### Evidence
 
@@ -74,7 +74,7 @@ Figure 3. Inspectrum timing readout of the bell capture (group screenshot, cropp
 
 ### Limitations
 - **Absolute frequency unresolved.** The FFT axis reads about 443 to 445 MHz with the peak near 443.9 MHz, while the team reported 433.92 MHz. The difference of about 10 MHz was not resolved. Treat the reported frequency as unverified until the display configuration is confirmed.
-- **No bell-specific capture screenshot.** The receiver flowgraph screenshot in the source shows the TA recording filename, so it is not a bell capture. It is not shipped because it carries local account and file-path details. The bell capture is evidenced by the raw file and the offline analysis.
+- **No bell-specific capture screenshot.** The receiver flowgraph screenshot in the source shows the reference recording filename, so it is not a bell capture. It is not shipped because it carries local account and file-path details. The bell capture is evidenced by the raw file and the offline analysis.
 - **Replay settings and distance.** The successful transmit settings are not recorded consistently in the source, and no separation distance was measured. The values are withheld.
 - **Replay procedure deviation.** The replay flowgraph shows repeat enabled on the source, which conflicts with the agreed bounded-transmission rule. The finding stands as a record of what was configured.
 - **Team roles and bell identifier** were not completed in the source report and are not reproduced.
@@ -104,7 +104,7 @@ The lab analysed two countermeasures. Both only work if the transmitter changes.
 | NIST SP 800-53 Rev. 5 | Where it applies in this lab |
 |---|---|
 | SC-5 Denial-of-service protection | Radio interference and jamming remain possible after rolling codes or authenticated frames |
-| SC-8 Transmission confidentiality and integrity | The TA-side message was readable in the clear; timestamped frames need integrity protection |
+| SC-8 Transmission confidentiality and integrity | The reference message was readable in the clear; timestamped frames need integrity protection |
 | SC-12 Cryptographic key establishment and management | Shared keys for rolling-code or MAC schemes, and their resynchronisation |
 | SC-13 Cryptographic protection | Authenticated frames (MAC over a counter or timestamp) |
 | SC-40 Wireless Link Protection | The RF link itself: protection against interference and unauthorised reuse |
@@ -126,4 +126,4 @@ RF signal analysis, on-off keying and pulse-width decoding, SDR capture with GNU
 - `assets/remote-spectrum-fft-peak.png`: group FFT view of the remote burst, cropped to the plot (Figure 1).
 - `assets/doorbell-capture-envelope.png`: offline capture overview, downscaled to 1600 px wide (Figure 2).
 - `assets/inspectrum-symbol-timing.png`: Inspectrum timing readout, cropped to the window and downscaled to 1600 px wide (Figure 3).
-- Raw IQ captures (about 48 MB each), decoded-bit figures, the flowgraph screenshots and the TA waveform figure are withheld. The raw captures are available on request.
+- Raw IQ captures (about 48 MB each), decoded-bit figures, the flowgraph screenshots and the reference waveform figure are withheld. The raw captures are available on request.

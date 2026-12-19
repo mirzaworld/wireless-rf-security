@@ -24,7 +24,7 @@ Five lab write-ups and a timed capture-the-flag result that show how each radio 
 Each project folder contains a `README.md` (the lab write-up), an `assets/` folder for evidence figures where they could be cleared for publication, and, where relevant, sanitised `configs/` containing receive-only flowgraphs.
 
 ## Skills demonstrated
-- **Attack-path understanding (for detection):** RF jamming threshold testing, record-and-replay exposure of a fixed-code remote (described, not reproduced), offline WEP and WPA2 passphrase testing, forged management-frame analysis, CTF-style signal analysis
+- **Attack-path understanding (for detection):** RF jamming threshold testing, record-and-replay of a fixed-code remote (replayed under supervision at close range), offline WEP and WPA2 passphrase testing, forged management-frame analysis, CTF-style signal analysis
 - **Detection and monitoring:** spectrum monitoring and noise-floor baselines, duplicate-frame and burst-baseline detection, deauthentication flood alerts, rogue AP and 4-way handshake anomaly monitoring, correlation-based detection of spread signals
 - **RF and SDR:** GNU Radio Companion receive-side flowgraphs, PlutoSDR, Inspectrum, FFT and power-spectral-density analysis, on-off keying, FSK, PSK, DSSS, ADS-B framing and integrity limits
 - **Wi-Fi security:** WEP and WPA2-Personal assessment, 4-way handshake, 802.11 management frames, Protected Management Frames (802.11w), WPA3-SAE, KRACK background
