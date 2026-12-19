@@ -1,8 +1,8 @@
-# Final RF and Wi-Fi Capture the Flag: 15 of 16 Challenges in a Timed Session
+# RF and Wi-Fi Capture the Flag: 15 of 16 Challenges in a Timed Session
 
-**Result:** 15 of 16 challenges solved in an 85-minute timed final. The first flag was accepted at 12:02 and the last at 1:13. Every solve was backed by a full-screen proof-of-work screenshot taken at the moment of acceptance, showing the tool output, the accepted flag and the system clock.
+**Result:** 15 of 16 challenges solved in an 85-minute timed event. The first flag was accepted at 12:02 and the last at 1:13. Every solve was backed by a full-screen proof-of-work screenshot taken at the moment of acceptance, showing the tool output, the accepted flag and the system clock.
 
-The challenges covered live transmission to remote radio stations, decoding recorded signals, spread-spectrum and jamming calculations, and Wi-Fi capture analysis. The approach for each one is below, with the defender's takeaway. No flags, keys, passphrases or solver code are published, because the challenges may be reused for teaching. The scripts are available to employers on request.
+The challenges covered live transmission to remote radio stations, decoding recorded signals, spread-spectrum and jamming calculations, and Wi-Fi capture analysis. The approach for each one is below, with the defender's takeaway. No flags, keys or passphrases are published. The author's solver scripts are in [`scripts/`](scripts/); station identifiers and hard-coded answers were taken out, and the flag prefix is a placeholder.
 
 ## Approach by challenge
 
@@ -39,11 +39,26 @@ The challenges covered live transmission to remote radio stations, decoding reco
 
 **Not solved:** Find the Bell (receive and decode a station's doorbell signal) was unfinished when submissions closed.
 
+## Scripts
+| Script | Challenge |
+|---|---|
+| `two_remotes.py` | Two Remotes |
+| `rolling.py`, `rolling_fix.py` | Rolling Door (synthesised packet; edited recording) |
+| `spread.py` | Spread It |
+| `fresh.py` | Fresh Word |
+| `narrow.py` | Narrow Escape |
+| `pick.py` | Pick a Code |
+| `mixed.py` | Mixed Signals |
+| `husky.py` | Radio Husky |
+| `report.py` | Jammer Report |
+
+They were written under time pressure for one-off captures, so sample offsets and thresholds are hard-coded to those files.
+
 ## Tools
-GNU Radio Companion with a PlutoSDR-style transmit chain, Python (NumPy, SciPy, Matplotlib), Wireshark, aircrack-ng, CTFd.
+GNU Radio Companion with a PlutoSDR-style transmit chain, Python (NumPy, SciPy, Matplotlib), Wireshark, aircrack-ng.
 
 ## Frameworks
 MITRE ATT&CK T1040 (network sniffing), T1110.002 (password cracking), T1499 (endpoint denial of service); MITRE ATT&CK for ICS T0814 (denial of service), T0855 (unauthorized command message); NIST SP 800-53 SC-5, SC-8, SC-13, SC-40, IA-3, IA-5, SI-4.
 
 ## What is not published
-Flags, the cracked passphrase, station identifiers, the challenge files, the course-provided starter flowgraphs, the author's solver scripts and the proof screenshots. The screenshots show flags, course pages and local file paths.
+Flags, the cracked passphrase, station identifiers, the challenge files, the organisers' starter flowgraphs and the proof screenshots, which show flags and local file paths.
